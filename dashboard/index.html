@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar — expected launch value, odds-weighted, evidence-checked</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -11,21 +11,29 @@
   <div class="brand">
     <div class="mark" aria-hidden="true"></div>
     <div>
-      <h1>Token Launch Radar</h1>
+      <h1>Token Launch Radar <span class="ver" id="ver"></span></h1>
       <p class="sub" id="sub">Loading the board…</p>
     </div>
   </div>
   <div class="stats" id="stats"></div>
 </header>
 
+<section class="evidence" id="evidence" aria-label="Integrity and held-out evidence"></section>
 <section class="model" id="model"></section>
 
 <div class="controls">
   <input id="q" type="search" placeholder="Search name, slug, category or chain…" aria-label="Search">
+  <select id="fverdict" aria-label="Farm verdict">
+    <option value="">All verdicts</option>
+    <option value="FARM">FARM</option>
+    <option value="MARGINAL">MARGINAL</option>
+    <option value="WAIT">WAIT</option>
+    <option value="SKIP">SKIP</option>
+  </select>
   <select id="fset" aria-label="Set">
-    <option value="all">All rows</option>
+    <option value="all">All ranked</option>
     <option value="watch">Watchlist only</option>
-    <option value="early">Early only</option>
+    <option value="offlist">Off-watchlist only</option>
   </select>
   <select id="fcat" aria-label="Category"><option value="">All categories</option></select>
   <select id="fchain" aria-label="Chain"><option value="">All chains</option></select>
@@ -39,22 +47,23 @@
   <span class="count" id="count"></span>
 </div>
 
-<main class="layout">
+<main class="layout" id="layout">
   <div class="boardwrap">
     <table class="board" id="board">
       <thead><tr>
-        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="rank"># · range</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
         <th data-k="tvl_usd" class="num">TVL</th><th data-k="change_7d" class="num">7d %</th>
-        <th data-k="age" class="num">Age</th><th data-k="implied_value_usd" class="num">Implied value</th>
-        <th data-k="ratio" class="num">Impl. / TVL</th>
+        <th data-k="age" class="num">Age</th><th data-k="launch_value_usd" class="num">Value if launched</th>
+        <th data-k="token_odds" class="num">Token odds</th><th data-k="implied_value_usd" class="num">Expected value</th>
+        <th data-k="verdict">Farm verdict</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
-  <aside class="detail" id="detail"><p class="hint">Select any row to see its value breakdown and farm plan.</p></aside>
+  <aside class="detail" id="detail"><p class="hint">Select any row for its receipt: value, odds, uncertainty and the costed farm plan.</p></aside>
 </main>
 
-<section class="live" id="live"></section>
+<section class="lanes" id="lanes"></section>
 <footer id="foot"></footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
