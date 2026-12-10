@@ -86,6 +86,6 @@ const dossier = buildDossier(out, {
 writeFileSync(join(out, 'dossier.json'), dossier);
 
 process.stdout.write(
-  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} watchlist, ${board.length} rows (${radar.early_size} early), calibrated on ${radar.live_peers} live peers, global multiple ${radar.global_multiple}\n` +
+  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} watchlist, ${board.length} rows ranked of ${radar.total_protocols} accounted, value curve on ${radar.live_peers} live peers (slope ${radar.value_slope}), odds on ${radar.odds_pool} peers\n` +
     `token radar: wrote board.json, data.js, dashboard/, screenshots/ (${shots.length}) and dossier.json to ${out}\n`,
 );
